@@ -1,0 +1,206 @@
+body {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgb(255, 221, 221) 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  text-align: center;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-weight: 600;
+  font-size: 2vh;
+  margin: auto;
+  color: #000000;
+}
+
+h1 {
+  display: grid;
+  grid-area: 1 / 1 / 1 / 1;
+  padding: 5vh;
+  margin: 10vh;
+  font-size: 10vh;
+  background: linear-gradient(90deg, rgba(255, 0, 4, 1) 0%, rgba(255, 20, 149, 1) 25%, rgba(255, 138, 43, 1) 75%, rgb(255, 141, 34) 100%);
+  text-align: center;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Links, Social and News styling */
+.Social,
+.News,
+a {
+  text-decoration: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-weight: 700;
+  font-size: 2.5vh;
+  color: #000000; /* original blackish color */
+  transition: all 0.2s ease-in-out;
+}
+
+a {
+  margin: auto;
+}
+
+a:hover {
+  color: rgb(250, 3, 77); /* accent pink on hover */
+  transform: scale(1.1);
+}
+
+/* Navbar */
+.navbar {
+  margin: 0.5vh;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: 7vh;
+  top: 0.5vh;
+  z-index: 100;
+  border-radius: 1vh;
+  transition: all 0.2s ease-in-out;
+  position: sticky;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5); /* original shadow */
+  background-color: rgba(255, 255, 255, 0.8); /* original translucent white background */
+}
+
+.navbar:hover {
+  box-shadow: 0 0 3px rgb(250, 3, 77);
+  transform: scale(0.998);
+}
+
+.Logo {
+  grid-area: 1 / 1 / 2 / 3;
+}
+
+.Profile {
+  grid-area: 1 / 7 / 2 / 9;
+}
+
+.Sign-in {
+  grid-area: 1 / 8 / 2 / 10;
+}
+
+/* Page1 layout */
+.Page1 {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: 5vh repeat(16, 12vh);
+}
+
+/* News section */
+.News {
+  grid-area: 1 / 13 / 5 / 16;
+  background-color: rgba(0, 0, 0, 0.8); /* dark translucent */
+  border-radius: 3vh;
+  color: aliceblue;
+  padding: 2vh;
+  font-size: 3.5vh;
+}
+
+/* Menu button */
+.Menu {
+  display: grid;
+  position: fixed;
+  left: 10vh;
+  width: 15vh;
+  height: 5.4vh;
+  bottom: 5vh;
+  color: rgb(0, 0, 0);
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 3vh;
+  z-index: 1000;
+  margin: auto;
+  padding-top: 0;
+  place-items: center;
+  backdrop-filter: blur(5px);
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5); 
+}
+
+.Menu:hover {
+  left: 10vh;
+  font-size: 2vh;
+  box-shadow: 0 0 5px rgb(250, 3, 77);
+  height: 25vh;
+  width: 15vh;
+  bottom: 5vh;
+  margin: 0;
+  grid-template-columns: repeat(1,1fr);
+  grid-template-rows: repeat(5,5vh);
+  border-radius: 5vh;
+}
+
+/* Social icons */
+.Social {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 6vh;
+  position: fixed;
+  width: 15vh;
+  height: 2vh;
+  left: 50%;
+  bottom: 1vh;
+  transform: translateX(-50%);
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  border-radius: 2vh;
+  place-items: center;
+  z-index: 1000;
+  color: #1f1f1f; /* dark text */
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5); 
+}
+
+.Social:hover {
+  width: 24vh;
+  height: 6vh;
+  box-shadow: 0 0 5px rgb(250, 3, 77);
+  border-radius: 2vh;
+  font-size: larger;
+  color: red;
+}
+
+/* Social icons on hover */
+.Social:hover .youtube,
+.Social:hover .instagram,
+.Social:hover .facebook {
+  transform: scale(1.8);
+  display: block;
+  transition: none;
+}
+
+/* Social icons hidden by default */
+.youtube,
+.instagram,
+.facebook {
+  display: none;
+  transition: none;
+}
+
+/* Menu options hidden by default */
+
+.Menu:hover .admin,
+.Menu:hover .history,
+.Menu:hover .gallery {
+  display: block;
+  transition: all 0.2s ease-in-out;
+  z-index: 1000;
+  margin: auto;
+  padding-top: 0;
+  place-items: center;
+}
+
+.Menu .admin,
+.Menu .history,
+.Menu .gallery {
+  display: none;
+}
+
+.admin:hover,
+.history:hover,
+.gallery:hover {
+  color: rgba(250, 3, 77, 0.8);
+  transform: scale(1.1);
+}
+
+.Menulogo{color: rgb(250, 3, 77);}
